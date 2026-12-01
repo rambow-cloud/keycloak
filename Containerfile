@@ -37,14 +37,24 @@ RUN /opt/keycloak/bin/kc.sh build --tracing-enabled=false
 USER 0
 RUN rm -rf /opt/keycloak/bin /opt/keycloak/data && chmod -R a+rX /opt/keycloak
 
-FROM source AS aws-builder
+FROM source AS aws-source
 COPY .cache/aws/providers/ /opt/keycloak/providers/
 COPY tests/AwsHttpTransport.java /tmp/AwsHttpTransport.java
 RUN javac -cp '/opt/keycloak/providers/*:/opt/keycloak/lib/lib/main/*' -d /tmp /tmp/AwsHttpTransport.java \
     && java -cp '/tmp:/opt/keycloak/providers/*:/opt/keycloak/lib/lib/main/*' AwsHttpTransport
 ENV KC_DB_DRIVER=software.amazon.jdbc.Driver KC_TRANSACTION_XA_ENABLED=false
+
+FROM aws-source AS aws-builder
 RUN /opt/keycloak/bin/kc.sh build --tracing-enabled=false
 RUN rm -rf /opt/keycloak/bin /opt/keycloak/data && chmod -R a+rX /opt/keycloak
+
+FROM aws-source AS optimized-builder
+COPY experiments/optimized/PruneJdbc.java /tmp/PruneJdbc.java
+RUN java -cp '/opt/keycloak/lib/lib/boot/*:/opt/keycloak/lib/lib/deployment/*:/opt/keycloak/lib/lib/main/*' \
+      /tmp/PruneJdbc.java /opt/keycloak/lib \
+    && /opt/keycloak/bin/kc.sh build --tracing-enabled=false \
+    && rm -rf /opt/keycloak/bin /opt/keycloak/data \
+    && chmod -R a+rX /opt/keycloak
 
 FROM ${RUNTIME_IMAGE} AS runtime
 COPY --chown=0:0 config/java.options /opt/keycloak/java.options
@@ -60,6 +70,15 @@ CMD ["start", "--optimized"]
 
 FROM runtime AS aws
 COPY --from=aws-builder --chown=0:0 /opt/keycloak /opt/keycloak
+COPY --chown=65532:65532 config/runtime-data/ /opt/keycloak/
+VOLUME ["/opt/keycloak/data"]
+COPY --chown=0:0 .cache/aws/certs/rds-ca-bundle.pem /opt/keycloak/certs/rds-ca-bundle.pem
+ENV KC_DB_DRIVER=software.amazon.jdbc.Driver KC_TRANSACTION_XA_ENABLED=false \
+    KC_DB_TLS_MODE=verify-server KC_DB_TLS_TRUST_STORE_FILE=/opt/keycloak/certs/rds-ca-bundle.pem
+
+FROM runtime AS optimized
+LABEL cloud.rambow.keycloak.variant=optimized
+COPY --from=optimized-builder --chown=0:0 /opt/keycloak /opt/keycloak
 COPY --chown=65532:65532 config/runtime-data/ /opt/keycloak/
 VOLUME ["/opt/keycloak/data"]
 COPY --chown=0:0 .cache/aws/certs/rds-ca-bundle.pem /opt/keycloak/certs/rds-ca-bundle.pem

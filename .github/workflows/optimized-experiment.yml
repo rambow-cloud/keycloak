@@ -1,0 +1,77 @@
+name: Optimized PostgreSQL experiment
+on:
+  push:
+    branches: ['feat/*-optimized-postgres']
+permissions:
+  contents: read
+concurrency:
+  group: optimized-experiment-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualify:
+    name: Qualify optimized (${{ matrix.architecture }})
+    runs-on: ${{ matrix.architecture == 'arm64' && 'ubuntu-26.04-arm' || 'ubuntu-26.04' }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        architecture: [amd64, arm64]
+    env:
+      BUILD_PROFILE: aws
+      BUILD_VARIANT: optimized
+      BUILD_ARCH: ${{ matrix.architecture }}
+      IMAGE_TAG: localhost/rambow-keycloak:optimized
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install OCI tools
+        run: |
+          printf 'TMPDIR=%s\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y buildah podman skopeo openssl
+      - name: Build native optimized image
+        run: bash scripts/build.sh
+      - name: Verify final rootfs and PostgreSQL over TLS and Wrapper
+        run: bash scripts/verify-image.sh
+      - name: Export the exact candidate and scan it
+        id: scan
+        run: |
+          candidate=".cache/operator-input/keycloak-oci-aws-$BUILD_ARCH-$GITHUB_SHA"
+          mkdir -p "$candidate" .cache/optimized/oci
+          buildah push "$IMAGE_TAG" oci:.cache/optimized/oci
+          skopeo copy --preserve-digests oci:.cache/optimized/oci "oci-archive:$candidate/keycloak.oci.tar"
+          cp .cache/launcher/launcher.json "$candidate/"
+          (cd "$candidate" && sha256sum keycloak.oci.tar > keycloak.oci.tar.sha256)
+          export SCAN_RUNTIME
+          SCAN_RUNTIME=$(node -p "require('./images.lock.json').runtime")
+          node scripts/scan-image.mjs .cache/optimized/oci .cache/optimized/scan
+          node experiments/optimized/check-scan.mjs .cache/optimized/scan
+          node scripts/trivy-gate.mjs .cache/optimized/scan/summary.json
+          cp .cache/optimized/scan/summary.json "$candidate/scan-summary.json"
+      - name: Retain owned image identity and complete scanner evidence
+        if: ${{ !cancelled() && steps.scan.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: optimized-scan-${{ matrix.architecture }}-${{ github.run_attempt }}
+          path: |
+            .cache/optimized/scan/
+            .cache/operator-input/*/keycloak.oci.tar.sha256
+          retention-days: 30
+          if-no-files-found: error
+      - name: Verify exact non-published candidate with the official Operator
+        id: operator
+        run: |
+          sudo env PATH="$PATH" TMPDIR="$TMPDIR" KIND_EXPERIMENTAL_PROVIDER=podman \
+            BUILD_ARCH="$BUILD_ARCH" OPERATOR_PROFILES='["aws"]' \
+            SOURCE_HEAD="$GITHUB_SHA" SOURCE_BRANCH="$GITHUB_REF_NAME" GITHUB_SHA="$GITHUB_SHA" \
+            GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" \
+            node tests/operator/run.mjs
+      - name: Retain sanitized Operator evidence
+        if: ${{ !cancelled() && steps.operator.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: optimized-operator-${{ matrix.architecture }}-${{ github.run_attempt }}
+          path: .cache/operator-kind/evidence/
+          retention-days: 30
+          if-no-files-found: error

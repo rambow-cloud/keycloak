@@ -41,6 +41,15 @@ podman export "$probe" > "$rootfs"
 podman rm -v "$probe" >/dev/null
 probe=''
 entries=$(tar -tf "$rootfs")
+if [[ "${BUILD_VARIANT:-}" == optimized ]]; then
+  [[ "$profile" == aws ]]
+  [[ "$(podman image inspect --format '{{index .Labels "cloud.rambow.keycloak.variant"}}' "$image")" == optimized ]]
+  if grep -Eq '/[^/]*(mariadb-java-client|mysql-connector-j|mssql-jdbc|ojdbc[0-9]+|orai18n|quarkus-jdbc-(mariadb|mysql|mssql|oracle|h2)|com\.h2database\.h2)-[^/]+\.jar$' <<< "$entries"; then
+    echo 'Non-PostgreSQL JDBC payload found in the optimized image' >&2; exit 1
+  fi
+  grep -Eq '/org\.postgresql\.postgresql-[^/]+\.jar$' <<< "$entries"
+  echo 'Verified the optimized image retains PostgreSQL without the excluded JDBC JARs.'
+fi
 [[ "$(podman image inspect --format '{{json .Config.Entrypoint}}' "$image")" == '["/opt/keycloak/bin/kc.sh"]' ]]
 launcher_sha=$(node -p "require('./.cache/launcher/launcher.json').binarySha256")
 tar -xOf "$rootfs" opt/keycloak/bin/kc.sh > "$fixture/launcher"

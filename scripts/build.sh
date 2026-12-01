@@ -3,6 +3,15 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 profile=${BUILD_PROFILE:-core}
 case "$profile" in core|aws) ;; *) echo 'BUILD_PROFILE must be core or aws' >&2; exit 1 ;; esac
+target=$profile
+case "${BUILD_VARIANT:-}" in
+  '') ;;
+  optimized)
+    [[ "$profile" == aws ]] || { echo 'The optimized experiment requires BUILD_PROFILE=aws' >&2; exit 1; }
+    target=optimized
+    ;;
+  *) echo 'Unknown BUILD_VARIANT' >&2; exit 1 ;;
+esac
 for tool in buildah node; do command -v "$tool" >/dev/null || { echo "Missing $tool" >&2; exit 1; }; done
 architecture=$(node scripts/platform.mjs native)
 [[ "${BUILD_ARCH:-$architecture}" == "$architecture" ]] || { echo 'Build on a native runner for the requested architecture' >&2; exit 1; }
@@ -24,7 +33,7 @@ done
 node scripts/keycloak-dependencies.mjs
 node scripts/opentelemetry-dependencies.mjs
 if [[ "$profile" == aws ]]; then node scripts/aws-dependencies.mjs fetch; fi
-buildah build --target "$profile" --format oci --platform "linux/$architecture" \
+buildah build --target "$target" --format oci --platform "linux/$architecture" \
   --build-arg "KEYCLOAK_IMAGE=$keycloak" --build-arg "BUILD_IMAGE=$builder" \
   --build-arg "RUNTIME_IMAGE=$runtime" --build-arg "KEYCLOAK_JAVA_MAJOR=$java_version" \
   --label "org.opencontainers.image.title=Rambow Cloud Keycloak" \
