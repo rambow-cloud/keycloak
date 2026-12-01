@@ -5,6 +5,9 @@
 !tests
 !tests/AwsHttpTransport.java
 !tests/GuavaCompatibility.java
+!experiments
+!experiments/optimized
+!experiments/optimized/PruneJdbc.java
 !.cache
 !.cache/aws
 !.cache/aws/providers
