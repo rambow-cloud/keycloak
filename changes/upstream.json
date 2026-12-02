@@ -3,9 +3,9 @@
   "changes": [
     {
       "type": "maintenance",
-      "summary": "Refresh builder digest from 4ddc1a8bdaf28342 to 92587adbac1fd834.",
+      "summary": "Refresh builder digest from 92587adbac1fd834 to 847485bed395e715.",
       "issues": [
-        229
+        232
       ],
       "profiles": [
         "core",
