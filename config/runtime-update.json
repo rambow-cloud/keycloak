@@ -2,59 +2,59 @@
   "schemaVersion": 1,
   "request": {
     "schemaVersion": 1,
-    "id": "cc80b46b773e53df175b9191af36cbbca26ea23f3941b6115577ef0aad27924f",
+    "id": "890352c2b0ea7c5b9cf62746ff60aeb4a3c58b44f1841dcf353a9908f630de77",
     "from": {
-      "core": "ghcr.io/rambow-cloud/java:25.0.5.1-r4@sha256:538cc28569ffbf95daea91caedbd47e40d55941347db16aeb6a6ac5f2d716d56",
-      "aws": "ghcr.io/rambow-cloud/java:25.0.5.1-r4@sha256:538cc28569ffbf95daea91caedbd47e40d55941347db16aeb6a6ac5f2d716d56"
+      "core": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+      "aws": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18"
     },
-    "to": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+    "to": "ghcr.io/rambow-cloud/java:25.0.5.1-r6@sha256:f95ce7ee1049ae5e030c349ad954b52ef7a305c09f49676c7738736ff308c1cb",
     "baselines": [
       {
         "profile": "core",
         "architecture": "amd64",
-        "tag": "26.8.2-r9-core",
-        "digest": "sha256:32db2f17e2f177e1dbc2349d4356dfb7377fcb2f07aba7ba374c93f1a487c305",
-        "indexDigest": "sha256:901fdd5a244f3033a9ae11c54565e28e43291ed3c0ef7aa0452335977c53f1a3",
-        "release": "v26.8.2-r9",
-        "sourceCommit": "f0b99d7302635ee5f46470eae9e1e28affd77054",
-        "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r4@sha256:538cc28569ffbf95daea91caedbd47e40d55941347db16aeb6a6ac5f2d716d56",
-        "reference": "quay.io/rambow-cloud/keycloak@sha256:32db2f17e2f177e1dbc2349d4356dfb7377fcb2f07aba7ba374c93f1a487c305"
+        "tag": "26.8.2-r10-core",
+        "digest": "sha256:cdcc9176e883c9ee9130b7687d2805f84dec318316f623e8b897ab16a3e969a2",
+        "indexDigest": "sha256:a39ea24fa3e2c0a179db055d75da6c9ad785ea9a23c9d5526ec4ef4ec601c6e9",
+        "release": "v26.8.2-r10",
+        "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+        "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+        "reference": "quay.io/rambow-cloud/keycloak@sha256:cdcc9176e883c9ee9130b7687d2805f84dec318316f623e8b897ab16a3e969a2"
       },
       {
         "profile": "core",
         "architecture": "arm64",
-        "tag": "26.8.2-r9-core",
-        "digest": "sha256:ebb4921bc1df17855061d88871c4b3b4b6ec857fcc0ef15640404848dd6b576f",
-        "indexDigest": "sha256:901fdd5a244f3033a9ae11c54565e28e43291ed3c0ef7aa0452335977c53f1a3",
-        "release": "v26.8.2-r9",
-        "sourceCommit": "f0b99d7302635ee5f46470eae9e1e28affd77054",
-        "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r4@sha256:538cc28569ffbf95daea91caedbd47e40d55941347db16aeb6a6ac5f2d716d56",
-        "reference": "quay.io/rambow-cloud/keycloak@sha256:ebb4921bc1df17855061d88871c4b3b4b6ec857fcc0ef15640404848dd6b576f"
+        "tag": "26.8.2-r10-core",
+        "digest": "sha256:338b9de9d65870d1113745021c1019d13d506eb5ccba3d959c7eb0ac534f4365",
+        "indexDigest": "sha256:a39ea24fa3e2c0a179db055d75da6c9ad785ea9a23c9d5526ec4ef4ec601c6e9",
+        "release": "v26.8.2-r10",
+        "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+        "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+        "reference": "quay.io/rambow-cloud/keycloak@sha256:338b9de9d65870d1113745021c1019d13d506eb5ccba3d959c7eb0ac534f4365"
       },
       {
         "profile": "aws",
         "architecture": "amd64",
-        "tag": "26.8.2-r9-aws",
-        "digest": "sha256:9cf43247f9273f3842694122d5861f527649cf76146b32a5ac2e16e86ad0aa29",
-        "indexDigest": "sha256:17e7b5c7df619ea7652dab754eea971d744d5ffbee93a6d7124a7533b9f808d3",
-        "release": "v26.8.2-r9",
-        "sourceCommit": "f0b99d7302635ee5f46470eae9e1e28affd77054",
-        "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r4@sha256:538cc28569ffbf95daea91caedbd47e40d55941347db16aeb6a6ac5f2d716d56",
-        "reference": "quay.io/rambow-cloud/keycloak@sha256:9cf43247f9273f3842694122d5861f527649cf76146b32a5ac2e16e86ad0aa29"
+        "tag": "26.8.2-r10-aws",
+        "digest": "sha256:a6c81789eeb52854148551430eafe9868cf33cef3b551013606bc2a5106507f8",
+        "indexDigest": "sha256:15f0753bf661096ba0b78309f11d4bd3976c8f934a3a3f99455e1b5093af44ba",
+        "release": "v26.8.2-r10",
+        "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+        "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+        "reference": "quay.io/rambow-cloud/keycloak@sha256:a6c81789eeb52854148551430eafe9868cf33cef3b551013606bc2a5106507f8"
       },
       {
         "profile": "aws",
         "architecture": "arm64",
-        "tag": "26.8.2-r9-aws",
-        "digest": "sha256:c757b68653fddfe5667bc7a2f4d682b2ea84893777d2d729dc729a1cf011e0b6",
-        "indexDigest": "sha256:17e7b5c7df619ea7652dab754eea971d744d5ffbee93a6d7124a7533b9f808d3",
-        "release": "v26.8.2-r9",
-        "sourceCommit": "f0b99d7302635ee5f46470eae9e1e28affd77054",
-        "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r4@sha256:538cc28569ffbf95daea91caedbd47e40d55941347db16aeb6a6ac5f2d716d56",
-        "reference": "quay.io/rambow-cloud/keycloak@sha256:c757b68653fddfe5667bc7a2f4d682b2ea84893777d2d729dc729a1cf011e0b6"
+        "tag": "26.8.2-r10-aws",
+        "digest": "sha256:396f70d9adcab2cb636f4d2c32cf0f088392471da39eb8ffea01a72ee19471e9",
+        "indexDigest": "sha256:15f0753bf661096ba0b78309f11d4bd3976c8f934a3a3f99455e1b5093af44ba",
+        "release": "v26.8.2-r10",
+        "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+        "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+        "reference": "quay.io/rambow-cloud/keycloak@sha256:396f70d9adcab2cb636f4d2c32cf0f088392471da39eb8ffea01a72ee19471e9"
       }
     ],
-    "issue": 222,
-    "fragment": "changes/222-distroless.json"
+    "issue": 235,
+    "fragment": "changes/235-distroless.json"
   }
 }
