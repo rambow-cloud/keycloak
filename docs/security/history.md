@@ -20,6 +20,7 @@ Git-backed JSONL records; no database service. This page documents reviewed repa
 | [SEC-2026-008](#sec-2026-008) | CVE-2026-86805 | Fix pending publication; listed images are affected | `26.8.2-r2-core`, `26.8.2-r2-aws` | [#146](https://github.com/rambow-cloud/keycloak/issues/146) |
 | [SEC-2026-009](#sec-2026-009) | CVE-2026-86805 | Fixed before first publication | `26.8.2-r3-core` | [#146](https://github.com/rambow-cloud/keycloak/issues/146), [#150](https://github.com/rambow-cloud/keycloak/issues/150) |
 | [SEC-2026-010](#sec-2026-010) | CVE-2026-86805 | Fixed before first publication | `26.8.2-r3-aws` | [#146](https://github.com/rambow-cloud/keycloak/issues/146), [#150](https://github.com/rambow-cloud/keycloak/issues/150) |
+| [SEC-2026-011](#sec-2026-011) | CVE-2026-119210, CVE-2026-119276, CVE-2026-119280, CVE-2026-119281, CVE-2026-46675, CVE-2026-84243 | Fix pending publication; listed images are affected | `26.8.2-r10-core`, `26.8.2-r10-aws` | [#234](https://github.com/rambow-cloud/keycloak/issues/234) |
 
 ## CVE and security event index
 
@@ -38,11 +39,17 @@ Git-backed JSONL records; no database service. This page documents reviewed repa
 - **CVE-2026-114232**: [SEC-2026-007](#sec-2026-007)
 - **CVE-2026-117691**: [SEC-2026-007](#sec-2026-007)
 - **CVE-2026-118259**: [SEC-2026-005](#sec-2026-005), [SEC-2026-006](#sec-2026-006)
+- **CVE-2026-119210**: [SEC-2026-011](#sec-2026-011)
+- **CVE-2026-119276**: [SEC-2026-011](#sec-2026-011)
+- **CVE-2026-119280**: [SEC-2026-011](#sec-2026-011)
+- **CVE-2026-119281**: [SEC-2026-011](#sec-2026-011)
 - **CVE-2026-19688**: [SEC-2026-007](#sec-2026-007)
+- **CVE-2026-46675**: [SEC-2026-011](#sec-2026-011)
 - **CVE-2026-54399**: [SEC-2026-001](#sec-2026-001)
 - **CVE-2026-54428**: [SEC-2026-001](#sec-2026-001)
 - **CVE-2026-64607**: [SEC-2026-001](#sec-2026-001)
 - **CVE-2026-82965**: [SEC-2026-007](#sec-2026-007)
+- **CVE-2026-84243**: [SEC-2026-011](#sec-2026-011)
 - **CVE-2026-86805**: [SEC-2026-008](#sec-2026-008), [SEC-2026-009](#sec-2026-009), [SEC-2026-010](#sec-2026-010)
 - **CVE-2026-92358**: [SEC-2026-007](#sec-2026-007)
 - **CVE-2026-92855**: [SEC-2026-007](#sec-2026-007)
@@ -350,6 +357,28 @@ Evidence and sources:
 
 - [Formal Release and immutable paired evidence](<https://github.com/rambow-cloud/keycloak/releases/tag/v26.8.2-r3>)
 - [Native source CI](<https://github.com/rambow-cloud/keycloak/actions/runs/43118686911>)
+
+## SEC-2026-011
+
+Prepare supported upstream input updates for fixable CVEs found by the published-image monitor; candidate verification and publication are pending.
+
+Recorded (UTC): `2026-12-07T14:13:17.488Z`. Result: **Fix pending publication; listed images are affected**.
+
+- The listed published image digests are affected baselines, not repaired images. All claimed CVEs must be absent in full native candidate scans before merge.
+- Candidate 3577ed2fe3e5855931ab88680e975b84347d55edda75cfed15f2d651099ad40e; baseline scan 47838974588 attempt 1. Exact architecture-bound inputs and CVEs are retained in docs/security/remediations/.
+- No suppressions or arbitrary dependency overrides. A source merge does not publish images. A later formal Release must record exact repaired digests and append a ledger correction; do not mark this pending record as a published fix.
+
+| Profile | Published tag | Digest |
+| --- | --- | --- |
+| core | `26.8.2-r10-core` | `sha256:a39ea24fa3e2c0a179db055d75da6c9ad785ea9a23c9d5526ec4ef4ec601c6e9` |
+| aws | `26.8.2-r10-aws` | `sha256:15f0753bf661096ba0b78309f11d4bd3976c8f934a3a3f99455e1b5093af44ba` |
+
+Issues: [#234](https://github.com/rambow-cloud/keycloak/issues/234).
+
+Evidence and sources:
+
+- [Published baseline scan and full evidence](<https://github.com/rambow-cloud/keycloak/actions/runs/47838974588>)
+- [CVE remediation Issue](<https://github.com/rambow-cloud/keycloak/issues/234>)
 
 ## Maintain and query
 

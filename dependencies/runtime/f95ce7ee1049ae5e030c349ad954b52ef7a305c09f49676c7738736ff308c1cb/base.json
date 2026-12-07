@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reference": "ghcr.io/rambow-cloud/java:25.0.5.1-r6@sha256:f95ce7ee1049ae5e030c349ad954b52ef7a305c09f49676c7738736ff308c1cb",
+  "sourceCommit": "64174673afd82a14bc54295c5d38543d3e67c80c",
+  "sourceRelease": "https://github.com/rambow-cloud/amazon-linux-distroless/releases/tag/java25-25.0.5.1-r6",
+  "architectures": {
+    "amd64": {
+      "manifest": "sha256:b4a01f9b8c2e769b1f6a54bca532b42c703f29aaf65b93aad37a352eb60f6021",
+      "config": "sha256:d3b474f7adafc8b357c73e0603a40976ee78c95e854a65f9e639bf5461b76c31",
+      "diffIds": [
+        "sha256:fd21672123fbea666ec0bf5be9a19c37e6a733e14a0ffd7a43b79fd84dc1a467",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ],
+      "sbomSha256": "3eb5bfe982c69d868797317ca310124e67f31f94b225af0afc4d0722bcdad7b6"
+    },
+    "arm64": {
+      "manifest": "sha256:aab4f511efbcad560841d632ac452eb9c00c636df7e9c5aafebe852f51690251",
+      "config": "sha256:5b07d190a665200c1fac0c58ac405f2a771010ffd730102337d375eef190a964",
+      "diffIds": [
+        "sha256:13abd21077e9d806aa6e5e7fc64e247f17f23a5d20058c02f022cca6cfc4c17c",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ],
+      "sbomSha256": "c9676634d2e50029f6285938f2d046561af74223895cb80244bc84b03c887723"
+    }
+  }
+}

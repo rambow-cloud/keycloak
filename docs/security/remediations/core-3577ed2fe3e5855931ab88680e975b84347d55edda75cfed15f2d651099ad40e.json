@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "key": "3577ed2fe3e5855931ab88680e975b84347d55edda75cfed15f2d651099ad40e",
+  "issue": 234,
+  "profile": "core",
+  "cves": [
+    "CVE-2026-119210",
+    "CVE-2026-119276",
+    "CVE-2026-119280",
+    "CVE-2026-119281",
+    "CVE-2026-46675",
+    "CVE-2026-84243"
+  ],
+  "targets": [
+    {
+      "profile": "core",
+      "architecture": "amd64",
+      "tag": "26.8.2-r10-core",
+      "digest": "sha256:cdcc9176e883c9ee9130b7687d2805f84dec318316f623e8b897ab16a3e969a2",
+      "indexDigest": "sha256:a39ea24fa3e2c0a179db055d75da6c9ad785ea9a23c9d5526ec4ef4ec601c6e9",
+      "release": "v26.8.2-r10",
+      "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+      "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+      "reference": "quay.io/rambow-cloud/keycloak@sha256:cdcc9176e883c9ee9130b7687d2805f84dec318316f623e8b897ab16a3e969a2"
+    },
+    {
+      "profile": "core",
+      "architecture": "arm64",
+      "tag": "26.8.2-r10-core",
+      "digest": "sha256:338b9de9d65870d1113745021c1019d13d506eb5ccba3d959c7eb0ac534f4365",
+      "indexDigest": "sha256:a39ea24fa3e2c0a179db055d75da6c9ad785ea9a23c9d5526ec4ef4ec601c6e9",
+      "release": "v26.8.2-r10",
+      "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+      "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+      "reference": "quay.io/rambow-cloud/keycloak@sha256:338b9de9d65870d1113745021c1019d13d506eb5ccba3d959c7eb0ac534f4365"
+    }
+  ],
+  "scanRun": 47838974588,
+  "scanAttempt": 1,
+  "monitorCommit": "3cc56796ab5b422b9af6c46df693182c6316b1a7",
+  "candidate": {
+    "keycloak": "quay.io/keycloak/keycloak:26.8.2@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43",
+    "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r6@sha256:f95ce7ee1049ae5e030c349ad954b52ef7a305c09f49676c7738736ff308c1cb"
+  },
+  "status": "candidate-pending-verification"
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "key": "3577ed2fe3e5855931ab88680e975b84347d55edda75cfed15f2d651099ad40e",
+  "issue": 234,
+  "profile": "aws",
+  "cves": [
+    "CVE-2026-119210",
+    "CVE-2026-119276",
+    "CVE-2026-119280",
+    "CVE-2026-119281",
+    "CVE-2026-46675",
+    "CVE-2026-84243"
+  ],
+  "targets": [
+    {
+      "profile": "aws",
+      "architecture": "amd64",
+      "tag": "26.8.2-r10-aws",
+      "digest": "sha256:a6c81789eeb52854148551430eafe9868cf33cef3b551013606bc2a5106507f8",
+      "indexDigest": "sha256:15f0753bf661096ba0b78309f11d4bd3976c8f934a3a3f99455e1b5093af44ba",
+      "release": "v26.8.2-r10",
+      "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+      "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+      "reference": "quay.io/rambow-cloud/keycloak@sha256:a6c81789eeb52854148551430eafe9868cf33cef3b551013606bc2a5106507f8"
+    },
+    {
+      "profile": "aws",
+      "architecture": "arm64",
+      "tag": "26.8.2-r10-aws",
+      "digest": "sha256:396f70d9adcab2cb636f4d2c32cf0f088392471da39eb8ffea01a72ee19471e9",
+      "indexDigest": "sha256:15f0753bf661096ba0b78309f11d4bd3976c8f934a3a3f99455e1b5093af44ba",
+      "release": "v26.8.2-r10",
+      "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+      "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+      "reference": "quay.io/rambow-cloud/keycloak@sha256:396f70d9adcab2cb636f4d2c32cf0f088392471da39eb8ffea01a72ee19471e9"
+    }
+  ],
+  "scanRun": 47838974588,
+  "scanAttempt": 1,
+  "monitorCommit": "3cc56796ab5b422b9af6c46df693182c6316b1a7",
+  "candidate": {
+    "keycloak": "quay.io/keycloak/keycloak:26.8.2@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43",
+    "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r6@sha256:f95ce7ee1049ae5e030c349ad954b52ef7a305c09f49676c7738736ff308c1cb"
+  },
+  "status": "candidate-pending-verification"
+}
