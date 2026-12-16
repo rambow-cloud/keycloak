@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "key": "41e22c2786ab7c6f956a19a2605af97cff14ec55260f558e152dc4ecb8672525",
+  "issue": 242,
+  "profile": "aws",
+  "cves": [
+    "CVE-2026-119210",
+    "CVE-2026-119276",
+    "CVE-2026-119280",
+    "CVE-2026-119281",
+    "CVE-2026-136270",
+    "CVE-2026-46675",
+    "CVE-2026-84243",
+    "CVE-2026-96674",
+    "CVE-2026-97044",
+    "CVE-2026-97047",
+    "CVE-2026-97048",
+    "CVE-2026-97049",
+    "CVE-2026-97050",
+    "CVE-2026-97053"
+  ],
+  "targets": [
+    {
+      "profile": "aws",
+      "architecture": "amd64",
+      "tag": "26.8.2-r10-aws",
+      "digest": "sha256:a6c81789eeb52854148551430eafe9868cf33cef3b551013606bc2a5106507f8",
+      "indexDigest": "sha256:15f0753bf661096ba0b78309f11d4bd3976c8f934a3a3f99455e1b5093af44ba",
+      "release": "v26.8.2-r10",
+      "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+      "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+      "reference": "quay.io/rambow-cloud/keycloak@sha256:a6c81789eeb52854148551430eafe9868cf33cef3b551013606bc2a5106507f8"
+    },
+    {
+      "profile": "aws",
+      "architecture": "arm64",
+      "tag": "26.8.2-r10-aws",
+      "digest": "sha256:396f70d9adcab2cb636f4d2c32cf0f088392471da39eb8ffea01a72ee19471e9",
+      "indexDigest": "sha256:15f0753bf661096ba0b78309f11d4bd3976c8f934a3a3f99455e1b5093af44ba",
+      "release": "v26.8.2-r10",
+      "sourceCommit": "9b066104a3da381835b86975c0d946657e1d473c",
+      "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+      "reference": "quay.io/rambow-cloud/keycloak@sha256:396f70d9adcab2cb636f4d2c32cf0f088392471da39eb8ffea01a72ee19471e9"
+    }
+  ],
+  "scanRun": 49824724891,
+  "scanAttempt": 1,
+  "monitorCommit": "3cc56796ab5b422b9af6c46df693182c6316b1a7",
+  "candidate": {
+    "keycloak": "quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+    "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r8@sha256:d3795e80d5bb14fe8b1ea9fa1bc143c5acb8fb00e90d517e2290403dddb53af3"
+  },
+  "status": "candidate-pending-verification"
+}
