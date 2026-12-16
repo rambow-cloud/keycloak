@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "changes": [
+    {
+      "type": "runtime-update",
+      "summary": "Refresh the reviewed runtime with paired native same-database evidence alongside the scoped CVE repair.",
+      "issues": [
+        242
+      ],
+      "profiles": [
+        "core",
+        "aws"
+      ],
+      "runtime": {
+        "from": {
+          "core": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+          "aws": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18"
+        },
+        "to": "ghcr.io/rambow-cloud/java:25.0.5.1-r8@sha256:d3795e80d5bb14fe8b1ea9fa1bc143c5acb8fb00e90d517e2290403dddb53af3"
+      }
+    }
+  ]
+}

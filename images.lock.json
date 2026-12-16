@@ -1,13 +1,13 @@
 {
-  "keycloakVersion": "26.8.2",
+  "keycloakVersion": "26.8.3",
   "javaVersion": 25,
   "platforms": [
     "linux/amd64",
     "linux/arm64"
   ],
-  "keycloak": "quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
-  "builder": "docker.io/library/eclipse-temurin:25-jdk-noble@sha256:92587adbac1fd834b99eec8f7730ea84cd31e950f298655c43097f156a5583ca",
-  "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r5@sha256:b9fdb1a4571cf805a779557c5acb1b40f619ac7142edb7a0503d863f7a3fbe18",
+  "keycloak": "quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
+  "builder": "docker.io/library/eclipse-temurin:25-jdk-noble@sha256:0538ad255ad3893e3598b0b46f0314ae258481d483428c28f0ec3743602ac210",
+  "runtime": "ghcr.io/rambow-cloud/java:25.0.5.1-r8@sha256:d3795e80d5bb14fe8b1ea9fa1bc143c5acb8fb00e90d517e2290403dddb53af3",
   "postgres": "docker.io/library/postgres:17-bookworm@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27",
   "awsDependencies": {
     "wrapperVersion": "4.5.0",
