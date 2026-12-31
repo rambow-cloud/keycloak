@@ -1,11 +1,11 @@
 {
-  "keycloakVersion": "26.8.2",
+  "keycloakVersion": "26.8.4",
   "namespace": "keycloak",
-  "operatorResourcesCommit": "79ba77fd65bb05a8300cd1396d6be9806a0f290f",
+  "operatorResourcesCommit": "8c9ad14b4ed729c388fa1517bb8d55a514125d04",
   "operator": {
-    "index": "quay.io/keycloak/keycloak-operator@sha256:92cca02f2fcf549cb86c8e3c0d95de0e7016e4e3ffe2d781f174aa730417e80f",
-    "amd64": "sha256:12b68acdf885fcdb5534c6ec2462918ef7f0dc48dc53d4df4d8bb430046138d9",
-    "arm64": "sha256:1169fc8ac43932acdf01f7617955ee3118a1564015b77c121639deac8ba3247b"
+    "index": "quay.io/keycloak/keycloak-operator@sha256:0463b4a4ec9ffe2b153a665e4ed9289cbd7f04dff3388125dbc64f6ec6fbbae7",
+    "amd64": "sha256:c83e9a7f56766f15105d34338b1daa42051618ad972a6336db01f27bf76ec028",
+    "arm64": "sha256:a9f41805a5e71e05b48ab63341787dee9d388f7b5a5b36b0bb4007c04da02feb"
   },
   "kind": {
     "version": "0.33.0",

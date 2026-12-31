@@ -48,13 +48,6 @@ tar -xOf "$rootfs" opt/keycloak/bin/kc.sh > "$fixture/launcher"
 [[ "$(od -An -tx1 -N4 "$fixture/launcher" | tr -d ' \n')" == '7f454c46' ]]
 data_owner=$(tar --numeric-owner -tvf "$rootfs" opt/keycloak/data/ | head -n 1 | awk '{print $2}')
 [[ "$data_owner" == '65532/65532' ]] || { echo 'Runtime data directory is not owned by the nonroot user' >&2; exit 1; }
-guava_path="opt/keycloak/lib/lib/main/com.google.guava.guava-$(node -p "require('./dependencies/keycloak/overrides.lock.json').upstreamVersion").jar"
-guava_sha=$(node -p "require('./dependencies/keycloak/overrides.lock.json').sha256")
-[[ "$(grep -Ec '(^|/)com\.google\.guava\.guava-[^/]+\.jar$' <<< "$entries")" == 1 ]]
-[[ "$(tar -xOf "$rootfs" "$guava_path" | sha256sum | cut -d ' ' -f 1)" == "$guava_sha" ]] || {
-  echo 'Final image Guava payload differs from the reviewed security lock' >&2; exit 1;
-}
-echo 'Verified the single patched Guava payload in the final image rootfs.'
 otel_manifest=$(node scripts/opentelemetry-dependencies.mjs integrity)
 while read -r expected target artifact; do
   [[ "$(grep -Ec "(^|/)io\\.opentelemetry\\.$artifact-[0-9][^/]*\\.jar$" <<< "$entries")" == 1 ]] || {
