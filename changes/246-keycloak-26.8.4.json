@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "changes": [
+    {
+      "type": "maintenance",
+      "summary": "Retire the obsolete Guava override for Keycloak 26.8.4, retain the verified OpenTelemetry 1.67.0 cohort and update the pinned Go launcher to 1.27.5.",
+      "issues": [
+        246
+      ],
+      "profiles": [
+        "core",
+        "aws"
+      ]
+    }
+  ]
+}

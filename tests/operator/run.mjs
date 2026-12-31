@@ -19,7 +19,7 @@ await mkdir(evidence,{recursive:true});await mkdir(privateDir,{recursive:true,mo
 await chmod(privateDir,0o700);
 process.env.PATH=tools+':'+process.env.PATH;process.env.KUBECONFIG=join(privateDir,'kubeconfig');
 const report={schemaVersion:1,architecture,branch:process.env.SOURCE_BRANCH,commit:process.env.SOURCE_HEAD,ciCommit:process.env.GITHUB_SHA,
-  runId:Number(process.env.GITHUB_RUN_ID),runAttempt:Number(process.env.GITHUB_RUN_ATTEMPT??1),inputs,database:lock.postgres,targets,results:[],experiment:crossVersion?'26.8.1-to-26.8.2':'same-version-image-replacement'};
+  runId:Number(process.env.GITHUB_RUN_ID),runAttempt:Number(process.env.GITHUB_RUN_ATTEMPT??1),inputs,database:lock.postgres,targets,results:[],experiment:crossVersion?'26.8.2-to-26.8.4':'same-version-image-replacement'};
 const clean=value=>redact(value,secrets);
 const save=async(name,value)=>writeFile(join(evidence,name),clean(typeof value==='string'?value:JSON.stringify(value,null,2)+'\n'));
 const call=(command,args,{input,allowFailure=false,timeout=120000,env=process.env}={})=>{
@@ -290,7 +290,7 @@ try {
   await save('nodes.json',JSON.parse(call('kubectl',['get','nodes','-o','json']).stdout));
   if(!JSON.parse(call('kubectl',['get','nodes','-o','json']).stdout).items.every(node=>node.status.nodeInfo.architecture===architecture)) throw Error('Nonnative Kubernetes node');
   const candidates=await loadCandidateImages({profiles,architecture,ciCommit:process.env.GITHUB_SHA,sourceHead:process.env.SOURCE_HEAD,runId:report.runId,root,call,derive:!crossVersion});
-  if(crossVersion&&lock.keycloakVersion!=='26.8.2') throw Error('Patch experiment destination lock changed; review the version pair');
+  if(crossVersion&&lock.keycloakVersion!=='26.8.4') throw Error('Patch experiment destination lock changed; review the version pair');
   targets.push(...(crossVersion?await historicalUpgradeTargets({targets:candidates,architecture,root,evidence,call,ciCommit:process.env.GITHUB_SHA}):candidates));
   const upstream=join(root,'upstream');
   call('git',['init',upstream]);call('git',['-C',upstream,'remote','add','origin','https://github.com/keycloak/keycloak-k8s-resources.git']);
